@@ -19,7 +19,7 @@ npm --version
 最も推奨される方法です。`michi` コマンドがグローバルに利用可能になります。
 
 ```bash
-npm install -g @sk8metal/michi-cli
+npm install -g @yourorg/michi-cli
 ```
 
 インストール確認：
@@ -33,7 +33,7 @@ michi --version
 インストールせずに、常に最新版を実行できます。
 
 ```bash
-npx @sk8metal/michi-cli init
+npx @yourorg/michi-cli init
 ```
 
 **利点**: 常に最新版を使用
@@ -44,13 +44,13 @@ npx @sk8metal/michi-cli init
 グローバルインストールしたMichiをアップデート：
 
 ```bash
-npm update -g @sk8metal/michi-cli
+npm update -g @yourorg/michi-cli
 ```
 
 ## アンインストール
 
 ```bash
-npm uninstall -g @sk8metal/michi-cli
+npm uninstall -g @yourorg/michi-cli
 ```
 
 ## 次のステップ

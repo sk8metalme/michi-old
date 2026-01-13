@@ -22,7 +22,7 @@ export function extractRepoName(repository: string): string {
     return 'repo';
   }
 
-  const ownerRepo = match[1]; // 例: sk8metalme/michi
+  const ownerRepo = match[1]; // 例: yourorg/michi
   const parts = ownerRepo.split('/');
   return parts[1] || parts[0]; // repo部分のみ返す
 }

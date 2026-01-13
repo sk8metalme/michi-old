@@ -24,7 +24,7 @@ npx cc-sdd@latest --claude --lang ja
 2. **ai-agent-setup (推奨)**: 以下のプラグインを先にインストールすることを推奨します。
 
 ```
-/plugin marketplace add sk8metalme/ai-agent-setup
+/plugin marketplace add yourorg/ai-agent-setup
 /plugin install design-review@ai-agent-setup
 /plugin install oss-compliance@ai-agent-setup
 /plugin install version-audit@ai-agent-setup
@@ -36,8 +36,8 @@ npx cc-sdd@latest --claude --lang ja
 Claude Code内で以下を実行：
 
 ```
-/plugin marketplace add sk8metalme/michi
-/plugin install michi@sk8metalme
+/plugin marketplace add yourorg/michi
+/plugin install michi@yourorg
 ```
 
 ## 利用可能なコマンド
@@ -108,7 +108,7 @@ Michi 固有拡張:
 
 ## CLI併用時の説明
 
-Michiは、CLIツール（`@sk8metal/michi-cli`）とClaude Codeプラグインの2つの形態で提供されています。
+Michiは、CLIツール（`@yourorg/michi-cli`）とClaude Codeプラグインの2つの形態で提供されています。
 
 ### CLIツール (`michi` コマンド)
 
@@ -116,7 +116,7 @@ Michiは、CLIツール（`@sk8metal/michi-cli`）とClaude Codeプラグイン�
 
 ```bash
 # インストール
-npm install -g @sk8metal/michi-cli
+npm install -g @yourorg/michi-cli
 
 # プロジェクト初期化（非推奨、プラグイン推奨）
 michi setup --claude
@@ -145,9 +145,9 @@ AI駆動開発ワークフロー（コマンド、エージェント、スキル
 
 ## 関連リンク
 
-- [Michiリポジトリ](https://github.com/sk8metalme/michi)
+- [Michiリポジトリ](https://github.com/yourorg/michi)
 - [cc-sdd](https://github.com/gotalab/cc-sdd)
-- [ai-agent-setup](https://github.com/sk8metalme/ai-agent-setup)
+- [ai-agent-setup](https://github.com/yourorg/ai-agent-setup)
 - [Claude Code Plugins](https://code.claude.com/docs/en/plugins)
 
 ## ライセンス

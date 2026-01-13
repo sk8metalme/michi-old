@@ -3,7 +3,7 @@
  * 設定ファイルのセキュリティ検証を実行するコマンド
  *
  * 使い方:
- * npx @sk8metal/michi-cli config:validate
+ * npx @yourorg/michi-cli config:validate
  */
 
 import { existsSync } from 'fs';

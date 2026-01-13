@@ -24,7 +24,7 @@ describe('git-provider-utils', () => {
     it('デフォルト値を返す（設定・環境変数なし）', () => {
       const config = getGitProviderConfig();
       expect(config.domain).toBe('github.com');
-      expect(config.organization).toBe('sk8metalme');
+      expect(config.organization).toBe('yourorg');
       expect(config.protocol).toBe('https');
       expect(config.apiEndpoint).toBe('https://api.github.com');
     });
@@ -83,14 +83,14 @@ describe('git-provider-utils', () => {
       const appConfig: AppConfig = {
         gitProvider: {
           domain: 'custom.github.com',
-          organization: 'sk8metalme',
+          organization: 'test-org',
           protocol: 'https',
         },
       };
 
       const config = getGitProviderConfig(appConfig);
       expect(config.domain).toBe('custom.github.com');
-      expect(config.organization).toBe('sk8metalme'); // デフォルトではなく設定値
+      expect(config.organization).toBe('test-org'); // デフォルトではなく設定値
       expect(config.protocol).toBe('https');
     });
   });

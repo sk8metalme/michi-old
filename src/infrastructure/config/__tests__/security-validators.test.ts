@@ -115,7 +115,7 @@ describe('security-validators', () => {
         'invalid',
         'Invalid domain format'
       );
-      expect(message).toContain('https://github.com/sk8metalme/michi#configuration');
+      expect(message).toContain('https://github.com/yourorg/michi#configuration');
     });
   });
 });

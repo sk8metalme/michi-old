@@ -45,7 +45,7 @@ else
   "status": "active",
   "team": ["Development Team"],
   "stakeholders": ["Product Team", "Engineering Team"],
-  "repository": "https://github.com/sk8metalme/michi",
+  "repository": "https://github.com/yourorg/michi",
   "description": "AI駆動開発を支援するプロジェクト管理・ドキュメント管理フレームワーク"
 }
 EOF

@@ -82,7 +82,7 @@ GitHub Enterprise を使用している場合は、以下の環境変数で設�
 | 変数名 | 必須/オプション | デフォルト値 | 説明 |
 |--------|----------------|--------------|------|
 | `GIT_PROVIDER_DOMAIN` | オプション | `github.com` | GitHub ドメイン（例: `github.enterprise.com`） |
-| `GIT_PROVIDER_ORGANIZATION` | オプション | `sk8metalme` | デフォルトの組織名 |
+| `GIT_PROVIDER_ORGANIZATION` | オプション | `yourorg` | デフォルトの組織名 |
 | `GIT_PROVIDER_PROTOCOL` | オプション | `https` | プロトコル（`https` または `ssh`） |
 | `GIT_PROVIDER_API_ENDPOINT` | オプション | `https://api.github.com` | GitHub API エンドポイント（例: `https://github.enterprise.com/api/v3`） |
 

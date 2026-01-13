@@ -4,9 +4,9 @@
 
 AI駆動開発ワークフロー自動化プラットフォーム
 
-[![npm version](https://badge.fury.io/js/@sk8metal%2Fmichi-cli.svg?icon=si%3Anpm)](https://badge.fury.io/js/@sk8metal%2Fmichi-cli)
-[![CI](https://github.com/sk8metalme/michi/actions/workflows/ci.yml/badge.svg)](https://github.com/sk8metalme/michi/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/sk8metalme/michi/branch/main/graph/badge.svg)](https://codecov.io/gh/sk8metalme/michi)
+[![npm version](https://badge.fury.io/js/@yourorg%2Fmichi-cli.svg?icon=si%3Anpm)](https://badge.fury.io/js/@yourorg%2Fmichi-cli)
+[![CI](https://github.com/yourorg/michi/actions/workflows/ci.yml/badge.svg)](https://github.com/yourorg/michi/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/yourorg/michi/branch/main/graph/badge.svg)](https://codecov.io/gh/yourorg/michi)
 
 ## 概要
 
@@ -68,14 +68,14 @@ npx cc-sdd@latest --claude --lang ja
 **Michiプラグインのインストール** - Claude Code内で実行:
 
 ```
-/plugin marketplace add sk8metalme/michi
-/plugin install michi@sk8metalme
+/plugin marketplace add yourorg/michi
+/plugin install michi@yourorg
 ```
 
 **推奨プラグイン** - 併せてインストール:
 
 ```
-/plugin marketplace add sk8metalme/ai-agent-setup
+/plugin marketplace add yourorg/ai-agent-setup
 /plugin install design-review@ai-agent-setup
 /plugin install oss-compliance@ai-agent-setup
 /plugin install version-audit@ai-agent-setup
@@ -87,7 +87,7 @@ npx cc-sdd@latest --claude --lang ja
 JIRA/Confluence連携やリリース自動化には、CLIツールを併用します。
 
 ```bash
-npm install -g @sk8metal/michi-cli
+npm install -g @yourorg/michi-cli
 ```
 
 **注意**: `michi setup --claude` コマンドは廃止予定です。上記のプラグインインストールを使用してください。
@@ -193,5 +193,5 @@ MIT License - 詳細は [LICENSE](LICENSE) を参照してください。
 
 ## サポート
 
-- **GitHub Issues**: [https://github.com/sk8metalme/michi/issues](https://github.com/sk8metalme/michi/issues)
+- **GitHub Issues**: [https://github.com/yourorg/michi/issues](https://github.com/yourorg/michi/issues)
 - **ドキュメント**: [docs/](docs/)

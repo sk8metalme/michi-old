@@ -291,7 +291,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **エージェント**: 3個（mermaid-validator, pr-resolver, pr-size-monitor）
   - **スキル**: 1個（mermaid-validator）
   - **ルール**: 6個（atlassian-integration, michi-core, code-size-monitor, code-size-rules, doc-review, doc-review-rules）
-  - **インストール方法**: `/plugin marketplace add sk8metalme/michi` → `/plugin install michi@sk8metalme`
+  - **インストール方法**: `/plugin marketplace add yourorg/michi` → `/plugin install michi@yourorg`
   - **依存関係**: cc-sdd（必須）、ai-agent-setup（推奨）
 
 - **プラグインREADME**: `plugins/michi/README.md` 作成
@@ -337,11 +337,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    npx cc-sdd@latest --claude --lang ja
 
    # Michiプラグインインストール
-   /plugin marketplace add sk8metalme/michi
-   /plugin install michi@sk8metalme
+   /plugin marketplace add yourorg/michi
+   /plugin install michi@yourorg
 
    # 推奨プラグイン
-   /plugin marketplace add sk8metalme/ai-agent-setup
+   /plugin marketplace add yourorg/ai-agent-setup
    /plugin install design-review@ai-agent-setup
    /plugin install oss-compliance@ai-agent-setup
    /plugin install version-audit@ai-agent-setup
@@ -355,7 +355,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 3. **CLIツール併用**:
    - JIRA/Confluence連携には引き続きCLIツールが必要です
-   - `npm install -g @sk8metal/michi-cli` でインストール
+   - `npm install -g @yourorg/michi-cli` でインストール
 
 ## [0.13.0] - 2025-12-25
 
@@ -877,7 +877,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `setup-existing-project.ts`: `.cursor/rules`と`.cursor/commands/kiro`ディレクトリが存在しない場合のエラーを修正
   - ファイルコピー前に`mkdirSync`でディレクトリを事前作成するように変更
 - `setup-existing-project.ts`: パッケージ名の表記を統一
-  - すべての`@michi/cli`参照を`@sk8metal/michi-cli`に修正（使用例、package.jsonスクリプト例、グローバルインストール例）
+  - すべての`@michi/cli`参照を`@yourorg/michi-cli`に修正（使用例、package.jsonスクリプト例、グローバルインストール例）
 - `setup-existing-project.ts`: 完了メッセージの不整合を修正
   - 実際には作成されない`scripts/`ディレクトリの記述を削除
 - `setup-interactive.ts`: プロジェクトIDのバリデーションを強化
@@ -906,7 +906,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Windows互換のNode.jsスクリプト（`scripts/set-permissions.js`）を追加
   - `postbuild`を`chmod`コマンドから`node scripts/set-permissions.js`に変更
   - Windows環境では権限設定をスキップし、Unix系OSでのみ実行権限を付与
-  - これにより`npm install -g @sk8metal/michi-cli`後、すべてのプラットフォームで`michi --version`や`michi --help`が正常に動作するようになります
+  - これにより`npm install -g @yourorg/michi-cli`後、すべてのプラットフォームで`michi --version`や`michi --help`が正常に動作するようになります
 
 ### Changed
 - ドキュメント構造を大幅に再編成（目的別カテゴリに分類）
@@ -970,7 +970,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.0.2] - 2025-11-12
 
 ### Changed
-- パッケージ名を `@sk8metalme/michi-cli` から `@sk8metal/michi-cli` に変更
+- パッケージ名を `@yourorg/michi-cli` から `@yourorg/michi-cli` に変更
 - ドキュメント内のパッケージ名参照を更新（README.md、docs/setup.md）
 
 ## [0.0.1] - 2025-11-12

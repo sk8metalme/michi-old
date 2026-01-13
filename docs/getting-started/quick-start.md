@@ -11,7 +11,7 @@ Michiをインストールして、最初のプロジェクトを初期化する
 ## インストール
 
 ```bash
-npm install -g @sk8metal/michi-cli
+npm install -g @yourorg/michi-cli
 ```
 
 ## グローバル設定（推奨）

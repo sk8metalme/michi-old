@@ -173,7 +173,7 @@ jobs:
           cd /tmp/michi-test
 
           # Install the packed tarball
-          TARBALL=$(ls $GITHUB_WORKSPACE/sk8metal-michi-cli-*.tgz | head -1)
+          TARBALL=$(ls $GITHUB_WORKSPACE/yourorg-michi-cli-*.tgz | head -1)
           npm install "$TARBALL"
 
           # Verify CLI is executable
@@ -188,7 +188,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: npm-package
-          path: sk8metal-michi-cli-*.tgz
+          path: yourorg-michi-cli-*.tgz
           retention-days: 30
 
   security:
@@ -222,7 +222,7 @@ jobs:
     needs: [test, quality, build, security]
     environment:
       name: npm-production
-      url: https://www.npmjs.com/package/@sk8metal/michi-cli
+      url: https://www.npmjs.com/package/@yourorg/michi-cli
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -256,7 +256,7 @@ jobs:
                   "type": "section",
                   "text": {
                     "type": "mrkdwn",
-                    "text": ":rocket: *Michi ${{ github.ref_name }} Released to NPM*\n*Package:* <https://www.npmjs.com/package/@sk8metal/michi-cli|@sk8metal/michi-cli>\n*Multi-Repo Feature:* Included"
+                    "text": ":rocket: *Michi ${{ github.ref_name }} Released to NPM*\n*Package:* <https://www.npmjs.com/package/@yourorg/michi-cli|@yourorg/michi-cli>\n*Multi-Repo Feature:* Included"
                   }
                 }
               ]
@@ -318,7 +318,7 @@ jobs:
                   "type": "section",
                   "text": {
                     "type": "mrkdwn",
-                    "text": ":tada: *GitHub Release ${{ github.ref_name }} Created*\n*Repository:* <https://github.com/sk8metalme/michi/releases/tag/${{ github.ref_name }}|View Release>\n*NPM Package:* <https://www.npmjs.com/package/@sk8metal/michi-cli/v/${{ github.ref_name }}|Install Now>"
+                    "text": ":tada: *GitHub Release ${{ github.ref_name }} Created*\n*Repository:* <https://github.com/yourorg/michi/releases/tag/${{ github.ref_name }}|View Release>\n*NPM Package:* <https://www.npmjs.com/package/@yourorg/michi-cli/v/${{ github.ref_name }}|Install Now>"
                   }
                 }
               ]
@@ -344,7 +344,7 @@ jobs:
                   "type": "section",
                   "text": {
                     "type": "mrkdwn",
-                    "text": ":x: *Multi-Repo Release ${{ github.ref_name }} Failed*\n*Repository:* <https://github.com/sk8metalme/michi/actions/runs/${{ github.run_id }}|View Workflow Run>\n*Please check the logs and fix the issues.*"
+                    "text": ":x: *Multi-Repo Release ${{ github.ref_name }} Failed*\n*Repository:* <https://github.com/yourorg/michi/actions/runs/${{ github.run_id }}|View Workflow Run>\n*Please check the logs and fix the issues.*"
                   }
                 }
               ]
@@ -376,8 +376,8 @@ jobs:
           if [ "${{ needs.publish.result }}" == "success" ] && [ "${{ needs.release.result }}" == "success" ]; then
             echo "✅ **Release Successful**" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
-            echo "- NPM: https://www.npmjs.com/package/@sk8metal/michi-cli" >> $GITHUB_STEP_SUMMARY
-            echo "- GitHub: https://github.com/sk8metalme/michi/releases/tag/${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
+            echo "- NPM: https://www.npmjs.com/package/@yourorg/michi-cli" >> $GITHUB_STEP_SUMMARY
+            echo "- GitHub: https://github.com/yourorg/michi/releases/tag/${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
           else
             echo "❌ **Release Failed**" >> $GITHUB_STEP_SUMMARY
           fi

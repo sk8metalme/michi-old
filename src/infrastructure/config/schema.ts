@@ -162,7 +162,7 @@ export const AtlassianConfigSchema = z.object({
  */
 export const GitProviderConfigSchema = z.object({
   domain: z.string().default('github.com'),
-  organization: z.string().default('sk8metalme'),
+  organization: z.string().default('yourorg'),
   protocol: z.enum(['https', 'ssh']).default('https'),
   apiEndpoint: z.string().url().optional(),
 });

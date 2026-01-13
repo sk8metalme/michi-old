@@ -1255,7 +1255,7 @@ read -p "どの対応を希望しますか? (A/B/C): " ARCHIVE_ACTION
 
 if [ "$ARCHIVE_ACTION" = "A" ]; then
     echo "🗃️  スペックをarchiveに移動します..."
-    npx @sk8metal/michi-cli spec:archive $1
+    npx @yourorg/michi-cli spec:archive $1
 
     if [ $? -eq 0 ]; then
         echo "✅ スペックをarchiveに移動しました"
@@ -1268,7 +1268,7 @@ if [ "$ARCHIVE_ACTION" = "A" ]; then
         echo "- validation-reports/"
     else
         echo "❌ スペックのarchive移動に失敗しました"
-        echo "手動で実行する場合: npx @sk8metal/michi-cli spec:archive $1"
+        echo "手動で実行する場合: npx @yourorg/michi-cli spec:archive $1"
     fi
 elif [ "$ARCHIVE_ACTION" = "B" ]; then
     echo "✅ 追加のタスクを実行できます"
@@ -1278,7 +1278,7 @@ elif [ "$ARCHIVE_ACTION" = "B" ]; then
 else
     echo "✅ スペックはそのままにしておきます"
     echo ""
-    echo "後でarchiveする場合: npx @sk8metal/michi-cli spec:archive $1"
+    echo "後でarchiveする場合: npx @yourorg/michi-cli spec:archive $1"
 fi
 ```
 

@@ -81,7 +81,7 @@ git branch --show-current
 /michi:spec-requirements <feature>
 
 # CLIツールで Confluence作成 + バリデーション
-npx @sk8metal/michi-cli phase:run <feature> requirements
+npx @yourorg/michi-cli phase:run <feature> requirements
 ```
 
 - ✅ `requirements.md`が作成されていること
@@ -95,7 +95,7 @@ npx @sk8metal/michi-cli phase:run <feature> requirements
 /michi:spec-design <feature>
 
 # CLIツールで Confluence作成 + バリデーション
-npx @sk8metal/michi-cli phase:run <feature> design
+npx @yourorg/michi-cli phase:run <feature> design
 ```
 
 - ✅ `design.md`が作成されていること
@@ -109,7 +109,7 @@ npx @sk8metal/michi-cli phase:run <feature> design
 /michi:spec-tasks <feature>
 
 # CLIツールで JIRA作成 + バリデーション
-npx @sk8metal/michi-cli phase:run <feature> tasks
+npx @yourorg/michi-cli phase:run <feature> tasks
 ```
 
 - ✅ `tasks.md`が作成されていること

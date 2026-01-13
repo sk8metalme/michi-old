@@ -3,11 +3,11 @@
   "version": "0.14.1",
   "description": "Michi - AI-driven Spec-Driven Development workflow for Claude Code",
   "author": {
-    "name": "sk8metal"
+    "name": "yourorg"
   },
   "license": "MIT",
-  "repository": "https://github.com/sk8metalme/michi",
-  "homepage": "https://github.com/sk8metalme/michi",
+  "repository": "https://github.com/yourorg/michi",
+  "homepage": "https://github.com/yourorg/michi",
   "keywords": [
     "claude-code",
     "plugin",

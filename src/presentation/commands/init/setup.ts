@@ -241,6 +241,6 @@ export function displayCompletionMessage(config: InitConfig): void {
   }
 
   console.log('');
-  console.log('詳細: https://github.com/sk8metalme/michi');
+  console.log('詳細: https://github.com/yourorg/michi');
   console.log('');
 }

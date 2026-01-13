@@ -91,5 +91,5 @@ export function createSafeErrorMessage(
 Suggested fix:
 - Ensure the value follows the correct format
 - Check for typos in the configuration
-- Refer to documentation: https://github.com/sk8metalme/michi#configuration`;
+- Refer to documentation: https://github.com/yourorg/michi#configuration`;
 }

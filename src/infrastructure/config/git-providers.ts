@@ -9,7 +9,7 @@
 export interface GitProviderConfig {
   /** GitHubドメイン (例: github.com, github.enterprise.com) */
   domain: string;
-  /** 組織名 (例: sk8metalme, your-org) */
+  /** 組織名 (例: yourorg, your-org) */
   organization: string;
   /** プロトコル */
   protocol: 'https' | 'ssh';
@@ -22,7 +22,7 @@ export interface GitProviderConfig {
  */
 export const DEFAULT_GIT_PROVIDER: GitProviderConfig = {
   domain: 'github.com',
-  organization: 'sk8metalme',
+  organization: 'yourorg',
   protocol: 'https',
   apiEndpoint: 'https://api.github.com',
 };

@@ -115,5 +115,5 @@ Michiは以下のフェーズで構成されています：
 
 ## エントリポイント
 
-- **CLIコマンド**: `michi` (npm linkされた場合) または `npx @sk8metal/michi-cli`
+- **CLIコマンド**: `michi` (npm linkされた場合) または `npx @yourorg/michi-cli`
 - **ローカル開発**: `npm run michi` または `npx tsx src/cli.ts`

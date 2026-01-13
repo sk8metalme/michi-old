@@ -765,8 +765,8 @@ export class InfrastructureError extends Error {
 ### サポート
 
 質問や不明点がある場合:
-- [GitHub Issues](https://github.com/sk8metalme/michi/issues)
-- [Architecture Discussion](https://github.com/sk8metalme/michi/discussions)
+- [GitHub Issues](https://github.com/yourorg/michi/issues)
+- [Architecture Discussion](https://github.com/yourorg/michi/discussions)
 
 ---
 

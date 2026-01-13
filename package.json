@@ -1,5 +1,5 @@
 {
-  "name": "@sk8metal/michi-cli",
+  "name": "@yourorg/michi-cli",
   "version": "0.22.0",
   "description": "Managed Intelligent Comprehensive Hub for Integration - AI-driven development workflow automation",
   "license": "MIT",
@@ -9,11 +9,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sk8metalme/michi.git"
+    "url": "git+https://github.com/yourorg/michi.git"
   },
-  "homepage": "https://github.com/sk8metalme/michi#readme",
+  "homepage": "https://github.com/yourorg/michi#readme",
   "bugs": {
-    "url": "https://github.com/sk8metalme/michi/issues"
+    "url": "https://github.com/yourorg/michi/issues"
   },
   "keywords": [
     "ai",

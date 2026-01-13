@@ -180,7 +180,7 @@ export function getMichiSetupCommand(localPath: string): string {
   // シングルクォートをエスケープ: ' → '\''
   // eslint-disable-next-line quotes
   const escapedPath = localPath.replace(/'/g, "'\\''");
-  return `cd '${escapedPath}' && npx @sk8metal/michi-cli@latest init`;
+  return `cd '${escapedPath}' && npx @yourorg/michi-cli@latest init`;
 }
 
 /**

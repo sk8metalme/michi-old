@@ -392,7 +392,7 @@ describe('getMichiSetupCommand', () => {
     const localPath = '/path/to/repo';
     const command = getMichiSetupCommand(localPath);
     expect(command).toBe(
-      "cd '/path/to/repo' && npx @sk8metal/michi-cli@latest init",
+      "cd '/path/to/repo' && npx @yourorg/michi-cli@latest init",
     );
   });
 
@@ -400,7 +400,7 @@ describe('getMichiSetupCommand', () => {
     const localPath = '/path/to/my repo';
     const command = getMichiSetupCommand(localPath);
     expect(command).toBe(
-      "cd '/path/to/my repo' && npx @sk8metal/michi-cli@latest init",
+      "cd '/path/to/my repo' && npx @yourorg/michi-cli@latest init",
     );
   });
 
@@ -408,7 +408,7 @@ describe('getMichiSetupCommand', () => {
     const localPath = "/path/to/user's repo";
     const command = getMichiSetupCommand(localPath);
     expect(command).toBe(
-      "cd '/path/to/user'\\''s repo' && npx @sk8metal/michi-cli@latest init",
+      "cd '/path/to/user'\\''s repo' && npx @yourorg/michi-cli@latest init",
     );
   });
 
@@ -416,7 +416,7 @@ describe('getMichiSetupCommand', () => {
     const localPath = "/path/to/'test'/repo's/dir";
     const command = getMichiSetupCommand(localPath);
     expect(command).toBe(
-      "cd '/path/to/'\\''test'\\''/repo'\\''s/dir' && npx @sk8metal/michi-cli@latest init",
+      "cd '/path/to/'\\''test'\\''/repo'\\''s/dir' && npx @yourorg/michi-cli@latest init",
     );
   });
 
@@ -424,7 +424,7 @@ describe('getMichiSetupCommand', () => {
     const localPath = "/path/to/user's test repo";
     const command = getMichiSetupCommand(localPath);
     expect(command).toBe(
-      "cd '/path/to/user'\\''s test repo' && npx @sk8metal/michi-cli@latest init",
+      "cd '/path/to/user'\\''s test repo' && npx @yourorg/michi-cli@latest init",
     );
   });
 });

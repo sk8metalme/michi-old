@@ -273,7 +273,7 @@ open .                      # Finderで現在のディレクトリを開く
 
 ### グローバルインストール
 ```bash
-npm install -g @sk8metal/michi-cli
+npm install -g @yourorg/michi-cli
 ```
 
 ### パッケージ確認

@@ -162,16 +162,16 @@ Next steps:
 **Claude Code内で実行**:
 
 ```text
-/plugin marketplace add sk8metalme/michi
-/plugin install michi@sk8metalme
+/plugin marketplace add yourorg/michi
+/plugin install michi@yourorg
 ```
 
 <details>
 <summary>サンプル出力</summary>
 
 ```text
-✔ Added marketplace: sk8metalme/michi
-✔ Installed plugin: michi@sk8metalme
+✔ Added marketplace: yourorg/michi
+✔ Installed plugin: michi@yourorg
 
 Available commands:
   /michi:spec-design
@@ -189,7 +189,7 @@ Available commands:
 
 **グローバルインストール**:
 ```bash
-npm install -g @sk8metal/michi-cli
+npm install -g @yourorg/michi-cli
 ```
 
 <details>
@@ -203,7 +203,7 @@ added 342 packages, and audited 343 packages in 12s
 
 found 0 vulnerabilities
 
-✔ @sk8metal/michi-cli@0.19.0 installed successfully
+✔ @yourorg/michi-cli@0.19.0 installed successfully
 ```
 </details>
 
@@ -216,7 +216,7 @@ michi --version
 <summary>サンプル出力</summary>
 
 ```text
-@sk8metal/michi-cli/0.19.0 darwin-arm64 node-v20.11.0
+@yourorg/michi-cli/0.19.0 darwin-arm64 node-v20.11.0
 ```
 </details>
 
@@ -1923,4 +1923,4 @@ michi migrate --rollback /path/to/backup
 
 ---
 
-**お問い合わせ**: [GitHub Issues](https://github.com/sk8metalme/michi/issues)
+**お問い合わせ**: [GitHub Issues](https://github.com/yourorg/michi/issues)

@@ -224,7 +224,7 @@ Closes #123
 
 ## 質問がある場合
 
-質問がある場合は、issueを作成するか、[Discussions](https://github.com/sk8metalme/michi/discussions)で質問してください。
+質問がある場合は、issueを作成するか、[Discussions](https://github.com/yourorg/michi/discussions)で質問してください。
 
 ---
 

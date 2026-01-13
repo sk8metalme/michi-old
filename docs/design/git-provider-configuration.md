@@ -28,11 +28,11 @@
 
 ### 1.1 設計の目的
 
-GitHub.comからGitHub Enterpriseへの移行を容易にするため、ハードコードされた値（`github.com`, `sk8metalme`）を設定管理可能にする。
+GitHub.comからGitHub Enterpriseへの移行を容易にするため、ハードコードされた値（`github.com`, `yourorg`）を設定管理可能にする。
 
 ### 1.2 スコープ
 
-- **影響範囲**: 45ファイル（github.com）、17ファイル（sk8metalme）
+- **影響範囲**: 45ファイル（github.com）、17ファイル（yourorg）
 - **対象レイヤー**: Core Logic, Commands, Config, CI/CD, Docs, Tests
 - **リポジトリ構造**: src/, plugins/, docs/, .github/, scripts/
 
@@ -40,7 +40,7 @@ GitHub.comからGitHub Enterpriseへの移行を容易にするため、ハー�
 
 | 方針 | 内容 |
 |------|------|
-| **後方互換性** | デフォルト値で従来通り動作（github.com, sk8metalme） |
+| **後方互換性** | デフォルト値で従来通り動作（github.com, yourorg） |
 | **階層的設定** | リポジトリ > プロジェクト > グローバル > 環境変数 > デフォルト |
 | **セキュリティ優先** | URLインジェクション対策、機密情報マスキング、HTTPS強制 |
 | **環境変数推奨** | 12 Factor App準拠、IaC/CI/CDとの親和性 |
@@ -56,7 +56,7 @@ GitHub.comからGitHub Enterpriseへの移行を容易にするため、ハー�
 現在のmichiは、GitHub関連の値がソースコード全体にハードコードされている：
 
 - **GitHub Domain**: `github.com` が45ファイルで使用
-- **Organization**: `sk8metalme` が17ファイルで使用
+- **Organization**: `yourorg` が17ファイルで使用
 
 これにより、以下の問題が発生：
 
@@ -136,7 +136,7 @@ GitHub.comからGitHub Enterpriseへの移行を容易にするため、ハー�
               ↓ (なければ)
 ┌─────────────────────────────────────────┐
 │ 5. デフォルト値                            │
-│    github.com, sk8metalme                │ ← 後方互換性
+│    github.com, yourorg                │ ← 後方互換性
 └─────────────────────────────────────────┘
 ```
 
@@ -179,7 +179,7 @@ GitHub.comからGitHub Enterpriseへの移行を容易にするため、ハー�
  */
 export interface GitProviderConfig {
   domain: string;            // 例: github.com, github.enterprise.com
-  organization: string;      // 例: sk8metalme, your-org
+  organization: string;      // 例: yourorg, your-org
   protocol: 'https' | 'ssh';
   apiEndpoint?: string;      // 例: https://api.github.com
 }
@@ -189,7 +189,7 @@ export interface GitProviderConfig {
  */
 export const DEFAULT_GIT_PROVIDER: GitProviderConfig = {
   domain: 'github.com',
-  organization: 'sk8metalme',
+  organization: 'yourorg',
   protocol: 'https',
   apiEndpoint: 'https://api.github.com',
 };
@@ -441,7 +441,7 @@ export function createSafeErrorMessage(
 Suggested fix:
 - Ensure the value follows the correct format
 - Check for typos in the configuration
-- Refer to documentation: https://github.com/sk8metalme/michi#configuration`;
+- Refer to documentation: https://github.com/yourorg/michi#configuration`;
 }
 ```
 
@@ -466,7 +466,7 @@ import { z } from 'zod';
  */
 export const GitProviderConfigSchema = z.object({
   domain: z.string().default('github.com'),
-  organization: z.string().default('sk8metalme'),
+  organization: z.string().default('yourorg'),
   protocol: z.enum(['https', 'ssh']).default('https'),
   apiEndpoint: z.string().url().optional(),
 });
@@ -639,7 +639,7 @@ Suggested fix:
 - Change to HTTPS: https://github.com/owner/repo
 - Check your Git remote configuration
 
-Documentation: https://github.com/sk8metalme/michi/docs/guides/github-enterprise-migration.md
+Documentation: https://github.com/yourorg/michi/docs/guides/github-enterprise-migration.md
 ```
 
 #### 8.2.2 悪意あるスキーム
@@ -652,7 +652,7 @@ Suggested fix:
 - Ensure the URL is a valid HTTPS GitHub repository URL
 - Format: https://{domain}/{owner}/{repo}
 
-Documentation: https://github.com/sk8metalme/michi/docs/guides/github-enterprise-migration.md
+Documentation: https://github.com/yourorg/michi/docs/guides/github-enterprise-migration.md
 ```
 
 #### 8.2.3 ドメイン形式不正
@@ -670,7 +670,7 @@ Current configuration:
 - File: ~/.michi/config.json
 - Field: gitProvider.domain
 
-Documentation: https://github.com/sk8metalme/michi/docs/reference/environment-variables.md
+Documentation: https://github.com/yourorg/michi/docs/reference/environment-variables.md
 ```
 
 ### 8.3 バリデーション実行タイミング
@@ -724,7 +724,7 @@ describe('git-provider-utils', () => {
     it('デフォルト値を返す（設定・環境変数なし）', () => {
       const config = getGitProviderConfig();
       expect(config.domain).toBe('github.com');
-      expect(config.organization).toBe('sk8metalme');
+      expect(config.organization).toBe('yourorg');
     });
 
     it('環境変数から設定を読み込む', () => {

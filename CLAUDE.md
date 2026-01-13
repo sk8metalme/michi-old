@@ -2,7 +2,7 @@
 
 AI駆動開発ワークフロー自動化CLI
 
-- **パッケージ**: `@sk8metal/michi-cli`
+- **パッケージ**: `@yourorg/michi-cli`
 - **バージョン**: 0.19.0
 - **アーキテクチャ**: Onion Architecture（4層構造）
 - **主要機能**: JIRA/Confluence/GitHub連携、Spec-Driven Development
@@ -302,3 +302,9 @@ npm run test:arch     # アーキテクチャテスト（必須）
 - **MAJOR** (x.0.0): 破壊的変更（既存機能の削除・変更）
 - **MINOR** (0.x.0): 後方互換の新機能追加
 - **PATCH** (0.0.x): バグ修正・ドキュメント修正
+
+---
+
+## 学習済みルール
+
+@CLAUDE-guardrail.md

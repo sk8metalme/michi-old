@@ -100,7 +100,7 @@ GIT_PROVIDER_ORGANIZATION=team-a
 | 変数名 | 説明 | デフォルト値 | 例 |
 |-------|------|------------|---|
 | `GIT_PROVIDER_DOMAIN` | GitHubドメイン | `github.com` | `github.enterprise.com` |
-| `GIT_PROVIDER_ORGANIZATION` | 組織名 | `sk8metalme` | `mycompany` |
+| `GIT_PROVIDER_ORGANIZATION` | 組織名 | `yourorg` | `mycompany` |
 | `GIT_PROVIDER_PROTOCOL` | プロトコル（https/ssh） | `https` | `ssh` |
 | `GIT_PROVIDER_API_ENDPOINT` | GitHub API エンドポイント | `https://api.github.com` | `https://github.enterprise.com/api/v3` |
 
@@ -149,7 +149,7 @@ GIT_PROVIDER_ORGANIZATION=team-a
    ↓
 4. 環境変数 (.env)
    ↓
-5. デフォルト値 (github.com, sk8metalme)
+5. デフォルト値 (github.com, yourorg)
 ```
 
 **例**: プロジェクトAはGitHub Enterprise A、プロジェクトBはGitHub.comを使う場合
@@ -369,7 +369,7 @@ curl -H "Authorization: token YOUR_TOKEN" https://github.enterprise.com/api/v3/u
 
 ### Q1. 既存のプロジェクトは影響を受けますか？
 
-**A**: いいえ、影響ありません。デフォルト値（github.com, sk8metalme）が使用されるため、既存プロジェクトは従来通り動作します。
+**A**: いいえ、影響ありません。デフォルト値（github.com, yourorg）が使用されるため、既存プロジェクトは従来通り動作します。
 
 ---
 
@@ -448,9 +448,9 @@ curl -H "Authorization: token YOUR_TOKEN" https://github.enterprise.com/api/v3/u
 
 問題が解決しない場合は、以下をご利用ください：
 
-- **GitHub Issues**: https://github.com/sk8metalme/michi/issues
-- **Discussions**: https://github.com/sk8metalme/michi/discussions
-- **ドキュメント**: https://github.com/sk8metalme/michi/docs
+- **GitHub Issues**: https://github.com/yourorg/michi/issues
+- **Discussions**: https://github.com/yourorg/michi/discussions
+- **ドキュメント**: https://github.com/yourorg/michi/docs
 
 ---
 

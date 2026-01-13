@@ -279,7 +279,7 @@ repo-spec-executorサブエージェントを使用して、以下のリポジ�
   ⚠️ リポジトリ '{name}' にMichiがセットアップされていません。スキップします。
 
   セットアップコマンド:
-  cd {localPath} && npx @sk8metal/michi-cli@latest init
+  cd {localPath} && npx @yourorg/michi-cli@latest init
 
   セットアップ完了後、このコマンドを再実行してください。
   ```

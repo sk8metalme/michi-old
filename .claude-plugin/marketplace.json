@@ -1,7 +1,7 @@
 {
-  "name": "sk8metal-michi",
+  "name": "yourorg-michi",
   "owner": {
-    "name": "sk8metal"
+    "name": "yourorg"
   },
   "plugins": [
     {

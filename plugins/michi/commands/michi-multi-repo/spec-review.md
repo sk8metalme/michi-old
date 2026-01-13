@@ -239,7 +239,7 @@ BLOCK問題が検出されました。修正が必須です。
   ⚠️ リポジトリ '{name}' にMichiがセットアップされていません。スキップします。
 
   セットアップコマンド:
-  cd {localPath} && npx @sk8metal/michi-cli@latest init
+  cd {localPath} && npx @yourorg/michi-cli@latest init
 
   セットアップ完了後、このコマンドを再実行してください。
   ```

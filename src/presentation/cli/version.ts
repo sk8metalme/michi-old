@@ -29,7 +29,7 @@ export function getMichiVersion(): string {
       try {
         const packageJson = JSON.parse(safeReadFileOrThrow(path, 'utf-8'));
         // name フィールドで確実にMichiのpackage.jsonか確認
-        if (packageJson.name === '@sk8metal/michi-cli') {
+        if (packageJson.name === '@yourorg/michi-cli') {
           return packageJson.version;
         }
       } catch {

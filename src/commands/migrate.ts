@@ -3,10 +3,10 @@
  * 既存の .env を新しい3層設定アーキテクチャに移行するコマンド
  *
  * 使い方:
- * npx @sk8metal/michi-cli migrate
- * npx @sk8metal/michi-cli migrate --dry-run
- * npx @sk8metal/michi-cli migrate --force
- * npx @sk8metal/michi-cli migrate --rollback .michi-backup-20250112143022
+ * npx @yourorg/michi-cli migrate
+ * npx @yourorg/michi-cli migrate --dry-run
+ * npx @yourorg/michi-cli migrate --force
+ * npx @yourorg/michi-cli migrate --rollback .michi-backup-20250112143022
  */
 
 import {
