@@ -5,6 +5,7 @@
 import { existsSync } from 'fs';
 import { resolve } from 'path';
 import { safeReadFileOrThrow } from '../../../scripts/utils/safe-file-reader.js';
+import { extractRepositoryInfo, extractDomainFromUrl } from '../config/git-provider-utils.js';
 
 export interface ProjectMetadata {
   projectId: string;
@@ -83,16 +84,23 @@ export function getRepositoryInfo(projectRoot: string = process.cwd()): string {
     throw new Error('Repository information not found in project.json');
   }
 
-  // URL形式から owner/repo を抽出
+  // URL形式から owner/repo を抽出（GitHub Enterprise対応）
   // 例: https://github.com/owner/repo.git -> owner/repo
   // 例: git@github.com:owner/repo.git -> owner/repo
-  // 例: https://github.com/owner/my.repo.name.git -> owner/my.repo.name
-  const match = meta.repository.match(/github\.com[:/]([\w.-]+\/[\w.-]+?)(\.git)?$/);
+  // 例: https://github.enterprise.com/owner/repo.git -> owner/repo
+  const domain = extractDomainFromUrl(meta.repository);
 
-  if (!match) {
+  // GitHub.com またはサブドメインであることを確認
+  // GitHub Enterpriseは *.github.com パターンを想定
+  if (!domain || !(domain === 'github.com' || domain.endsWith('.github.com'))) {
     throw new Error(`Invalid GitHub repository format: ${meta.repository}`);
   }
 
-  // .gitサフィックスを除外
-  return match[1].replace(/\.git$/, '');
+  const repoInfo = extractRepositoryInfo(meta.repository, domain);
+
+  if (!repoInfo) {
+    throw new Error(`Invalid GitHub repository format: ${meta.repository}`);
+  }
+
+  return repoInfo;
 }

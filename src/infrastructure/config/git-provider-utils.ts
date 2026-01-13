@@ -49,13 +49,25 @@ export function getGitProviderConfig(
 /**
  * リポジトリURLからドメインを抽出
  *
- * @param url - リポジトリURL
+ * @param url - リポジトリURL（HTTPS または SSH）
  * @returns ドメイン（抽出失敗時はnull）
  * @example extractDomainFromUrl('https://github.enterprise.com/owner/repo') → 'github.enterprise.com'
+ * @example extractDomainFromUrl('git@github.com:owner/repo.git') → 'github.com'
  */
 export function extractDomainFromUrl(url: string): string | null {
-  const match = url.match(/^https?:\/\/([^/]+)\//);
-  return match ? match[1] : null;
+  // HTTPS URL: https://domain.com/...
+  const httpsMatch = url.match(/^https?:\/\/([^/]+)\//);
+  if (httpsMatch) {
+    return httpsMatch[1];
+  }
+
+  // SSH URL: git@domain.com:...
+  const sshMatch = url.match(/^git@([^:]+):/);
+  if (sshMatch) {
+    return sshMatch[1];
+  }
+
+  return null;
 }
 
 /**

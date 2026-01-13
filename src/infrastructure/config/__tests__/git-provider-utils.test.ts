@@ -111,6 +111,16 @@ describe('git-provider-utils', () => {
       expect(domain).toBe('github.com');
     });
 
+    it('SSH URLからドメインを抽出', () => {
+      const domain = extractDomainFromUrl('git@github.com:owner/repo.git');
+      expect(domain).toBe('github.com');
+    });
+
+    it('SSH URL（GitHub Enterprise）からドメインを抽出', () => {
+      const domain = extractDomainFromUrl('git@github.enterprise.com:owner/repo.git');
+      expect(domain).toBe('github.enterprise.com');
+    });
+
     it('無効なURL（ドメインなし）', () => {
       const domain = extractDomainFromUrl('not-a-url');
       expect(domain).toBeNull();

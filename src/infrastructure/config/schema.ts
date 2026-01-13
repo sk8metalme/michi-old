@@ -4,6 +4,7 @@
  */
 
 import { z } from 'zod';
+import { validateRepositoryUrl } from './git-provider-utils.js';
 
 /**
  * Confluence階層構造のモード
@@ -190,8 +191,16 @@ export const RepositorySchema = z.object({
   url: z
     .string()
     .url()
-    .regex(/^https:\/\/github\.com\/[^/]+\/[^/]+$/, {
-      message: 'GitHub URL must be in format: https://github.com/{owner}/{repo}',
+    .superRefine((url, ctx) => {
+      // Dynamic validation supporting GitHub Enterprise domains
+      // Uses security validators and format checkers from git-provider-utils
+      const result = validateRepositoryUrl(url);
+      if (!result.valid) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: result.error ?? 'Invalid GitHub repository URL',
+        });
+      }
     }),
   branch: z.string().default('main'),
   localPath: z
