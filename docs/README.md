@@ -22,9 +22,22 @@ Michiは、開発フロー全体（要件定義→設計→タスク分割→実
 - [インストール](getting-started/installation.md) - インストール方法
 - [環境設定](getting-started/configuration.md) - 環境変数とMCP設定
 
+### ガイド
+
+- [ワークフロー](guides/workflow.md) - 開発ワークフローガイド
+- [Multi-Repo](guides/multi-repo.md) - 複数リポジトリ管理
+- [Atlassian連携](guides/atlassian-integration.md) - JIRA/Confluence連携
+- [GitHub Enterprise移行](guides/github-enterprise-migration.md) - GitHub Enterprise対応ガイド
+
 ### リファレンス
 
 - [CLIコマンドリファレンス](reference/cli.md) - 全CLIコマンドの詳細
+- [環境変数](reference/environment-variables.md) - 環境変数一覧
+
+### 設計ドキュメント（開発者向け）
+
+- [アーキテクチャ](architecture.md) - システム全体のアーキテクチャ
+- [Git Provider設定](design/git-provider-configuration.md) - GitHub Enterprise対応の設計仕様
 
 ## 対象読者
 

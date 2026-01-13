@@ -156,6 +156,17 @@ export const AtlassianConfigSchema = z.object({
 });
 
 /**
+ * Git Provider設定スキーマ
+ * GitHub Enterprise対応のための設定
+ */
+export const GitProviderConfigSchema = z.object({
+  domain: z.string().default('github.com'),
+  organization: z.string().default('sk8metalme'),
+  protocol: z.enum(['https', 'ssh']).default('https'),
+  apiEndpoint: z.string().url().optional(),
+});
+
+/**
  * プロジェクトメタデータスキーマ
  */
 export const ProjectMetaSchema = z.object({
@@ -203,6 +214,7 @@ export const RepositorySchema = z.object({
           'localPath must be an absolute path (Unix: /path/to/repo, Windows: C:\\path\\to\\repo)',
       },
     ),
+  gitProvider: GitProviderConfigSchema.optional(),
 });
 
 /**
@@ -263,6 +275,7 @@ export const AppConfigSchema = z.object({
   atlassian: AtlassianConfigSchema.optional(),
   project: ProjectMetaSchema.optional(),
   multiRepoProjects: z.array(MultiRepoProjectSchema).default([]),
+  gitProvider: GitProviderConfigSchema.optional(),
 });
 
 /**
@@ -287,6 +300,7 @@ export type JiraConfig = z.infer<typeof JiraConfigSchema>;
 export type WorkflowConfig = z.infer<typeof WorkflowConfigSchema>;
 export type ValidationConfig = z.infer<typeof ValidationConfigSchema>;
 export type AtlassianConfig = z.infer<typeof AtlassianConfigSchema>;
+export type GitProviderConfig = z.infer<typeof GitProviderConfigSchema>;
 export type ProjectMeta = z.infer<typeof ProjectMetaSchema>;
 export type Repository = z.infer<typeof RepositorySchema>;
 export type MultiRepoProject = z.infer<typeof MultiRepoProjectSchema>;
