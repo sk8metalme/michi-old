@@ -18,6 +18,7 @@ import {
 } from 'fs';
 import { resolve, join, dirname } from 'path';
 import { parse as dotenvParse } from 'dotenv';
+import { buildRepositoryUrl, getGitProviderConfig } from '../infrastructure/config/git-provider-utils.js';
 import * as readline from 'readline';
 import { getGlobalEnvPath } from '../../scripts/utils/config-loader.js';
 import { safeReadFileOrThrow } from '../../scripts/utils/safe-file-reader.js';
@@ -139,6 +140,7 @@ function analyzeChanges(state: MigrationState): MigrationChanges {
 /**
  * GITHUB_REPO 形式を GitHub URL に変換
  * 例: "myorg/myrepo" -> "https://github.com/myorg/myrepo.git"
+ * GitHub Enterprise 対応: 環境変数から設定を読み込む
  */
 function convertGithubRepoToUrl(repo: string): string {
   // 既に URL 形式の場合はそのまま返す
@@ -146,8 +148,18 @@ function convertGithubRepoToUrl(repo: string): string {
     return repo.endsWith('.git') ? repo : `${repo}.git`;
   }
 
-  // org/repo 形式を URL に変換
-  return `https://github.com/${repo}.git`;
+  // org/repo 形式を URL に変換（GitHub Enterprise 対応）
+  const parts = repo.split('/');
+  if (parts.length !== 2) {
+    throw new Error(`Invalid repository format: ${repo}. Expected format: owner/repo`);
+  }
+
+  const [owner, repoName] = parts;
+  const config = getGitProviderConfig();
+  const url = buildRepositoryUrl(owner, repoName, config);
+
+  // .git サフィックスを追加（migrate コマンドの既存動作に合わせる）
+  return url.endsWith('.git') ? url : `${url}.git`;
 }
 
 /**

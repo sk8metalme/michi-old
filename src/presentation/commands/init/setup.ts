@@ -13,6 +13,7 @@ import {
 import { join, dirname } from 'path';
 import { execSync } from 'child_process';
 import * as readline from 'readline';
+import { buildRepositoryUrl, getGitProviderConfig } from '../../../infrastructure/config/git-provider-utils.js';
 import {
   getConfluenceConfig,
   getJiraConfig,
@@ -41,7 +42,7 @@ export function createProjectMetadata(
 ): void {
   console.log('\n📝 Step 2: Creating project metadata...');
 
-  // GitHub URLを取得
+  // GitHub URLを取得（GitHub Enterprise対応）
   let repoUrl = '';
   try {
     repoUrl = execSync('git config --get remote.origin.url', {
@@ -50,15 +51,14 @@ export function createProjectMetadata(
       stdio: ['ignore', 'pipe', 'pipe'],
     }).trim();
 
-    if (repoUrl.startsWith('git@github.com:')) {
-      repoUrl = repoUrl
-        .replace('git@github.com:', 'https://github.com/')
-        .replace('.git', '');
-    } else if (repoUrl.endsWith('.git')) {
-      repoUrl = repoUrl.replace('.git', '');
+    // .git サフィックスを削除（オプショナル、スキーマ検証で自動処理されるが統一のため）
+    if (repoUrl.endsWith('.git')) {
+      repoUrl = repoUrl.replace(/\.git$/, '');
     }
   } catch {
-    repoUrl = `https://github.com/org/${config.projectId}`;
+    // フォールバック: プロジェクトIDから URL を生成（GitHub Enterprise対応）
+    const gitConfig = getGitProviderConfig();
+    repoUrl = buildRepositoryUrl(gitConfig.organization, config.projectId);
   }
 
   // Confluenceラベル生成
