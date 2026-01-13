@@ -135,6 +135,33 @@ GITHUB_ORG=your-github-org
 GITHUB_TOKEN=ghp_xxxxxxxxxxxxx
 ```
 
+#### GitHub Enterprise設定（オプション）
+
+GitHub Enterprise を使用している場合は、以下の環境変数で設定できます：
+
+```bash
+# GitHub Enterpriseドメイン
+GIT_PROVIDER_DOMAIN=github.enterprise.com
+
+# 組織名（デフォルト値の上書き）
+GIT_PROVIDER_ORGANIZATION=your-org
+
+# プロトコル（https または ssh）
+GIT_PROVIDER_PROTOCOL=https
+
+# API エンドポイント（オプション）
+GIT_PROVIDER_API_ENDPOINT=https://github.enterprise.com/api/v3
+```
+
+**設定の優先順位**:
+1. リポジトリレベル設定（`.michi/config.json` の `gitProvider`）- 最優先
+2. プロジェクトレベル設定（`.michi/config.json` の `gitProvider`）
+3. グローバルレベル設定（`~/.michi/config.json` の `gitProvider`）
+4. 環境変数（`GIT_PROVIDER_*`）
+5. デフォルト値（`github.com`）
+
+詳細な設定方法は [GitHub Enterprise Migration Guide](../guides/github-enterprise-migration.md) を参照してください。
+
 #### Confluenceスペース
 
 ```bash

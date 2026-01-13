@@ -75,6 +75,35 @@ curl -u your-email@company.com:your-token \
 
 **注意**: `GITHUB_REPO` は非推奨です。リポジトリ情報は `.michi/project.json` の `repository` フィールドで管理してください。
 
+### GitHub Enterprise設定（オプション）
+
+GitHub Enterprise を使用している場合は、以下の環境変数で設定できます：
+
+| 変数名 | 必須/オプション | デフォルト値 | 説明 |
+|--------|----------------|--------------|------|
+| `GIT_PROVIDER_DOMAIN` | オプション | `github.com` | GitHub ドメイン（例: `github.enterprise.com`） |
+| `GIT_PROVIDER_ORGANIZATION` | オプション | `sk8metalme` | デフォルトの組織名 |
+| `GIT_PROVIDER_PROTOCOL` | オプション | `https` | プロトコル（`https` または `ssh`） |
+| `GIT_PROVIDER_API_ENDPOINT` | オプション | `https://api.github.com` | GitHub API エンドポイント（例: `https://github.enterprise.com/api/v3`） |
+
+**設定の優先順位**（高い順）:
+1. リポジトリレベル設定（Multi-Repo の `repositories[].gitProvider`）- 最優先
+2. プロジェクトレベル設定（`.michi/config.json` の `gitProvider`）
+3. グローバルレベル設定（`~/.michi/config.json` の `gitProvider`）
+4. 環境変数（`GIT_PROVIDER_*`）
+5. デフォルト値
+
+**設定例**:
+```bash
+# GitHub Enterprise設定
+GIT_PROVIDER_DOMAIN=github.enterprise.com
+GIT_PROVIDER_ORGANIZATION=myorg
+GIT_PROVIDER_PROTOCOL=https
+GIT_PROVIDER_API_ENDPOINT=https://github.enterprise.com/api/v3
+```
+
+詳細な設定方法は [GitHub Enterprise Migration Guide](../guides/github-enterprise-migration.md) を参照してください。
+
 ### Slack通知（オプション）
 
 | 変数名 | 必須/オプション | デフォルト値 | 説明 |
